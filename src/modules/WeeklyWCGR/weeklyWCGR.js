@@ -1239,7 +1239,7 @@ function WeeklyWCGR() {
       title: "POD",
       dataIndex: "podName",
       key: "podName",
-      width: '200px',
+      width: '150px',
     },
     {
       title: "Position",
@@ -1248,14 +1248,18 @@ function WeeklyWCGR() {
       width: '200px',
     },
     {
-      title: (showTalentCol?.stage_ID === "D_Lost" || showTalentCol?.stage_ID === "CN_Lost") ? "Lost Date" : (showTalentCol?.stage_ID === "D_Drop" || showTalentCol?.stage_ID === "CN_Drop") ? "Dropout Date" : (showTalentCol?.stage_ID === "D_Backout" || showTalentCol?.stage_ID === "CN_Backout") ? "Backout Date" : "Joining Date",
+      title:  (showTalentCol?.stage_ID === "D_Lost" || showTalentCol?.stage_ID === "CN_Lost") ? "Lost Date" : (showTalentCol?.stage_ID === "D_Drop" || showTalentCol?.stage_ID === "CN_Drop") ? "Dropout Date" : (showTalentCol?.stage_ID === "D_Backout" || showTalentCol?.stage_ID === "CN_Backout") ? "Backout Date" : "Joining Date",
       dataIndex: isAllPODData ? "dateStr" : "joiningdateStr",
       key: isAllPODData ? "dateStr" : "joiningdateStr",
       width: '200px',
+      // render:(text,res)=>{
+      //   return text ? moment(text).format('DD/MM/YYYY') : ''
+      // }
       render:(text,res)=>{
-        return text ? moment(text).format('DD/MM/YYYY') : ''
+         if (!text) return '';
+          const m = moment(text, ["DD/MM/YYYY HH:mm:ss", "DD/MM/YYYY"], true);
+        return m.isValid() ? m.format('DD/MM/YYYY') : text;
       }
-
     },
     {
       title: "Talent",
@@ -1461,7 +1465,7 @@ function WeeklyWCGR() {
       align: "center",
     },
   ];
-  },[isAllPODData]) 
+  },[isAllPODData,showTalentCol]) 
 
 
   const getHRTalentWiseReport = async (row, v, week, month) => {
