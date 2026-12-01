@@ -738,7 +738,7 @@ function WeeklyWCGR() {
       },
     },
       {
-      title: "POD Name",
+      title: "POD",
       dataIndex: "podName",
       key: "podName",
       width: '150px',
@@ -1056,7 +1056,7 @@ function WeeklyWCGR() {
       }
     },
      {
-      title: "POD Name",
+      title: "POD",
       dataIndex: "podName",
       key: "podName",
       width: "150px",
@@ -1236,7 +1236,7 @@ function WeeklyWCGR() {
       },
     },
       {
-      title: "POD Name",
+      title: "POD",
       dataIndex: "podName",
       key: "podName",
       width: '200px',
@@ -1252,6 +1252,9 @@ function WeeklyWCGR() {
       dataIndex: isAllPODData ? "dateStr" : "joiningdateStr",
       key: isAllPODData ? "dateStr" : "joiningdateStr",
       width: '200px',
+      render:(text,res)=>{
+        return text ? moment(text).format('DD/MM/YYYY') : ''
+      }
 
     },
     {
@@ -4036,7 +4039,7 @@ record.stage_ID === "CF_Split" || record.stage_ID === "CF_Preonboarding"
                           backgroundColor: "rgb(233, 233, 233) !important",
                         }}
                       >
-                        POD Name
+                        POD
                       </th>}
                       <th
                         style={{
@@ -4701,7 +4704,7 @@ record.stage_ID === "CF_Split" || record.stage_ID === "CF_Preonboarding"
                           backgroundColor: "rgb(233, 233, 233) !important",
                         }}
                       >
-                        POD Name
+                        POD
                       </th>}
 
                       <th
@@ -5242,7 +5245,7 @@ record.stage_ID === "CF_Split" || record.stage_ID === "CF_Preonboarding"
                           background: "rgb(233, 233, 233) !important",
                         }}
                       >
-                        POD Name
+                        POD
                       </th>}
 
                       <th
