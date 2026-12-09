@@ -2082,7 +2082,7 @@ return
 
                 });
             } else {
-                uniqueRows.forEach((row) => {
+                rows.forEach((row) => {
                     const rawValue = row[field];
 
                       if (
