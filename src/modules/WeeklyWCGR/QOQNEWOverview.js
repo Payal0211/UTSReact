@@ -290,7 +290,7 @@ function QOQNEWOverview() {
             Shivam: "Shivam",
             NOVA: "NOVA",
             Orion: "Orion",
-            Kintsugi : "Kintsugi ",
+            Kintsugi : "Kintsugi",
         };
 
         const getHeadDataKey = (headText) => {
