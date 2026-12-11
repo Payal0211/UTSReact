@@ -872,7 +872,7 @@ export default function TalentReport() {
         dataIndex: "hR_Number",
         key: "hR_Number",
         align: "left",
-        width: "200px",
+        width: "180px",
         render: (text, item) => {
           return (
             <>
@@ -899,15 +899,17 @@ export default function TalentReport() {
         dataIndex: "talentName",
         key: "talentName",
         align: "left",
-        width: "200px"        
-      }, 
-      {
-        title: "Talent Email",
-        dataIndex: "talentEmail",
-        key: "talentEmail",
-        align: "left",
-        width: "250px"        
-      },
+        width: "200px",
+        render: (text, item) => {
+          return <>{text} <br/> ({item.talentEmail}) </>        
+      }}, 
+      // {
+      //   title: "Talent Email",
+      //   dataIndex: "talentEmail",
+      //   key: "talentEmail",
+      //   align: "left",
+      //   width: "250px"        
+      // },
      
       {
         title: "Company",
@@ -922,6 +924,13 @@ export default function TalentReport() {
         key: "salesPerson",
         align: "left",
         width: "170px",
+      },
+         {
+        title: "Interview Status",
+        dataIndex: "interviewStatus",
+        key: "interviewStatus",
+        align: "left",
+        width: "230px",
       },     
     ];
   }, [interviewRoundList]);

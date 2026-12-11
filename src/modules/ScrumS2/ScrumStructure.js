@@ -2019,10 +2019,10 @@ const canMoveDown = (record) => {
     };
 
     const excludedTotalColumns = [
-    "interview_Scheduled_Target",
-    "profile_Shared_Achieved",
-    "profile_Shared_Target",
-    "todayProfile_Shared_Target",
+    // "interview_Scheduled_Target",
+    // "profile_Shared_Achieved",
+    // "profile_Shared_Target",
+    // "todayProfile_Shared_Target",
 ];
 
     const getTotalRow = (rows, columnDefs) => {
@@ -2082,7 +2082,7 @@ return
 
                 });
             } else {
-                uniqueRows.forEach((row) => {
+                rows.forEach((row) => {
                     const rawValue = row[field];
 
                       if (

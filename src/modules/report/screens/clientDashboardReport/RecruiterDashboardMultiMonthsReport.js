@@ -49,6 +49,7 @@ export default function RecruiterDashboardMultiMonthsReport() {
   const [colTextVal,setColTextVal] = useState('')
   const [isCarryForwardPipelineClicked, setIsCarryForwardPipelineClicked] = useState(false);
   const [isCarryForwardPreonbordClicked, setIsCarryForwardPreonbordClicked] = useState(false);
+  const [hideRemark,setHideRemark] = useState(false)
   const [isPipelineClicked, setIsPipelineClicked] = useState(false);
   const [revenueColumn, setRevenueColumn] = useState(false);
 
@@ -110,7 +111,7 @@ export default function RecruiterDashboardMultiMonthsReport() {
     }, 300);
     setHTMLFilter(false);
   };
-    const ProfileColumns = () => {
+    const ProfileColumns =useCallback(  () => {
 
       if(revenueColumn){
          return [
@@ -360,6 +361,48 @@ export default function RecruiterDashboardMultiMonthsReport() {
      
     ];
       }
+
+      if(hideRemark){
+          return  [
+      {
+        title: "Action Date",
+        dataIndex: "actionDate",
+        key: "actionDate",
+         width: "150px",
+        render:(text)=>{
+          return text
+        }
+      },  {
+        title: "Company",
+        dataIndex: "company",
+        key: "company",
+         width: "150px",
+      },
+      {
+        title: "HR #",
+        dataIndex: "hR_Number",
+        key: "hR_Number",
+         width: "170px",
+        render:(text,value)=>{
+           return <a href={`/allhiringrequest/${value.hiringRequestID}`} style={{textDecoration:'underline'}} target="_blank" rel="noreferrer">{text}</a>;  // Replace `/client/${text}` with the appropriate link you need
+           
+        }
+      },
+       {
+        title: "HR Title",
+        dataIndex: "hrTitle",
+        key: "hrTitle",
+        width: "200px",
+      },  
+      {
+        title: "Talent",
+        dataIndex: "talent",
+        key: "talent",
+         width: "100px",
+      },
+    ];
+      }
+
       return  [
       {
         title: "Action Date",
@@ -411,7 +454,8 @@ export default function RecruiterDashboardMultiMonthsReport() {
      
     ];
 
-    } 
+    } ,[revenueColumn,isPipelineClicked,isCarryForwardPreonbordClicked,isCarryForwardPipelineClicked,hideRemark])
+   
    
   var date = new Date();
 
@@ -897,6 +941,7 @@ export default function RecruiterDashboardMultiMonthsReport() {
                 getTalentProfilesDetailsfromTable(result, 'T_P');
                 setColTextVal(result.total_NumberProfilesShared)
                  setIsCarryForwardPipelineClicked(false);
+                 setHideRemark(true)
               }}
             >
               {result.total_NumberProfilesShared ? result.total_NumberProfilesShared : ''}
@@ -914,6 +959,7 @@ export default function RecruiterDashboardMultiMonthsReport() {
                 getTalentProfilesDetailsfromTable(result,'P');
               setColTextVal(text)
                setIsCarryForwardPipelineClicked(false);
+               setHideRemark(true)
               }}
             >
               {text ? text : ''}
@@ -1378,6 +1424,7 @@ export default function RecruiterDashboardMultiMonthsReport() {
                 getTalentProfilesDetailsfromTable(result, 'T_NS');
                 setColTextVal(result.total_NegotiationStart)
                  setIsCarryForwardPipelineClicked(false);
+                 setHideRemark(true)
               }}
             >
               {result.total_NegotiationStart ? result.total_NegotiationStart : ''}
@@ -1395,6 +1442,7 @@ export default function RecruiterDashboardMultiMonthsReport() {
                 getTalentProfilesDetailsfromTable(result,'NS');
              setColTextVal(text)
               setIsCarryForwardPipelineClicked(false);
+              setHideRemark(true)
               }}
             >
               {text ? text : ''}
@@ -1511,6 +1559,7 @@ export default function RecruiterDashboardMultiMonthsReport() {
                 getTalentProfilesDetailsfromTable(result, 'T_OS');
                 setColTextVal(result.total_OfferSignedDirectPlacement)
                  setIsCarryForwardPipelineClicked(false);
+                 setHideRemark(true)
               }}
             >
               {result.total_OfferSignedDirectPlacement ? result.total_OfferSignedDirectPlacement : ''}
@@ -1528,6 +1577,7 @@ export default function RecruiterDashboardMultiMonthsReport() {
                 getTalentProfilesDetailsfromTable(result,'OS');
              setColTextVal(text)
               setIsCarryForwardPipelineClicked(false);
+              setHideRemark(true)
               }}
             >
               {text ? text : ''}
@@ -2347,6 +2397,7 @@ const getColumnTitle = (title) => {
                          setIsCarryForwardPipelineClicked(false);
                           setRevenueColumn(false)
                           setIsPipelineClicked(false)
+                          setHideRemark(false)
                           setIsCarryForwardPreonbordClicked(false)
                         setHRTalentListFourCount([]);
                         setFilteredTalentList([]);
@@ -2452,6 +2503,7 @@ const getColumnTitle = (title) => {
                               setShowTalentProfiles(false);
                               setIsCarryForwardPipelineClicked(false);
                               setRevenueColumn(false)
+                              setHideRemark(false)
                               setIsPipelineClicked(false)
                               setIsCarryForwardPreonbordClicked(false)
                               setHRTalentListFourCount([]);

@@ -2334,7 +2334,7 @@ function WeeklyWCGR() {
       //   return text
       // }
 
-      if(record.stage_ID === "TA" || record.stage_ID === "Carry Fwd Preonboarding - Existing" ||
+      if(record.stage_ID === "TA" || record.stage_ID === "Active_HRs" || record.stage_ID === "Carry Fwd Preonboarding - Existing" ||
        record.stage_ID ===  "CF_Split_Existing" || record.stage_ID === "CF_Preonboarding_New" || record.stage_ID === "CF_Split_New" ||  
 record.stage_ID === "CF_Split" || record.stage_ID === "CF_Preonboarding"
       ){
@@ -2729,7 +2729,7 @@ record.stage_ID === "CF_Split" || record.stage_ID === "CF_Preonboarding"
       // if (record.stage_ID === "TA") {
       //   return text
       // }
-          if(record.stage_ID === "TA" || record.stage_ID === "Carry Fwd Preonboarding - Existing" ||
+          if(record.stage_ID === "TA" ||  record.stage_ID === "Active_HRs" || record.stage_ID === "Carry Fwd Preonboarding - Existing" ||
        record.stage_ID ===  "CF_Split_Existing" || record.stage_ID === "CF_Preonboarding_New" || record.stage_ID === "CF_Split_New" ||  
 record.stage_ID === "CF_Split" || record.stage_ID === "CF_Preonboarding"
       ){
