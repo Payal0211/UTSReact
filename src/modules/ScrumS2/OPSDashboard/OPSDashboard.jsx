@@ -52,6 +52,21 @@ const TA_COLUMNS = [
         label: 'Unique Calls',
         labelTag: <>Unique <br /> Calls</>
     },
+     {
+        key: 'r1InterviewScheduled',
+        label: 'R1S',
+        labelTag: <>R1 <br /> Schedule</>
+    },
+    {
+        key: 'r2InterviewScheduled',
+        label: 'R2S',
+       labelTag: <>R2 <br /> Schedule</>
+    },
+    {
+        key: 'r3InterviewScheduled',
+        label: 'R3S',
+      labelTag: <>R3 <br /> Schedule</>
+    },
     {
         key: 'r1InterviewCompleted',
         label: 'R1',
@@ -1472,7 +1487,7 @@ function OPSDashboard({ selectedHead }) {
                 ];
             }
 
-            if (colLabelVal === "R1" || colLabelVal === "R2" || colLabelVal === "R3" || colLabelVal === 'Int. Reject') {
+            if (colLabelVal === "R1" || colLabelVal === "R2" || colLabelVal === "R3" ||  colLabelVal === "R1S" || colLabelVal === "R2S" || colLabelVal === "R3S" || colLabelVal === 'Int. Reject') {
                 return [
                     {
                         title: <span style={popupSellHeadStyle}>Action Date</span>,
@@ -2081,6 +2096,24 @@ function OPSDashboard({ selectedHead }) {
                     setColTextVal(row[c.key])
                     setColLabelVal(c.label)
 
+                }}>{row[c.key]}</span> : ''}</td>
+        }
+            if (c.key === 'r1InterviewScheduled' || c.key === 'r2InterviewScheduled' || c.key === 'r3InterviewScheduled') {
+            const stageMap = {
+                r1InterviewScheduled: 'R1S',
+                r2InterviewScheduled: 'R2S',
+                r3InterviewScheduled: 'R3S',
+            };
+            return <td className="datacell" key={c.key}>{row[c.key] ? <span
+                style={{
+                    fontWeight: "bold",
+                    textDecoration: "underline",
+                    cursor: "pointer",
+                }}
+                onClick={() => {
+                    getTalentProfilesDetailsfromTable3(row, performanceDateType, performanceDate, stageMap[c.key]);
+                    setColTextVal(row[c.key])
+                    setColLabelVal(c.label)
                 }}>{row[c.key]}</span> : ''}</td>
         }
 
