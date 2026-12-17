@@ -298,96 +298,31 @@ function QOQNEWOverview() {
             return headDataIndexMap[headText] || headText.replace(/\s+/g, "");
         };
 
-        const parseNumber = (value) => {
-            if (value === undefined || value === null || value === "") return 0;
-            if (typeof value === "number") return value;
-            const numeric = String(value).replace(/[^0-9.-]/g, "");
-            return numeric === "" ? 0 : parseFloat(numeric);
-        };
-
-        const isSkipTotalStage = (record) => {
-            return record?.stage_Title === "TOP CLIENTS  ·  Pipeline & Joining Snapshot";
-        };
-
-        const isPercentText = (value) => typeof value === "string" && value.includes("%");
-
-        const formatAggregate = (value, sampleValue) => {
-            if (sampleValue && typeof sampleValue === "string" && /₹/.test(sampleValue)) {
-                return `₹${Math.round(value).toLocaleString("en-IN")}`;
-            }
-            if (isPercentText(sampleValue)) {
-                return `${value}%`;
-            }
-            return value;
-        };
-        
-        const getQuarterFTBUValue = (record, quarterPrefix) => {
-            if (isSkipTotalStage(record)) return null;
-
-            const values = selectedHeadOptions.map((head) => {
-                const dataKey = getHeadDataKey(head.dd_text);
-                return record?.[`${quarterPrefix}_${dataKey}Str`];
-            });
-
-            // ratios / % rows can't be summed
-            if (values.some(isPercentText)) return null;
-
-            const nonEmpty = values.filter(
-                (v) => v !== undefined && v !== null && v !== ""
-            );
-            if (!nonEmpty.length) return "";
-
-            return nonEmpty.reduce((sum, v) => sum + parseNumber(v), 0);
-        };
-       
-        const renderTotalCell = (text, record, index, value, keyPar) => {
-            if (record.isSection) return { props: { colSpan: 0 } };
-
-            // can't aggregate -> fall back to API value
-            if (value === null) {
-                return <AddNoteComp text={text} record={record} keyPar={keyPar} month={record?.startMonth} index={index} />;
-            }
-            // no data for current selection
-            if (value === "") return "";
-
-            return (
-                <AddNoteComp
-                    text={formatAggregate(value, text)}
-                    record={record}
-                    keyPar={keyPar}
-                    month={record?.startMonth}
-                    index={index}
-                />
-            );
-        };
 
         const createQuarterColumns = (quarterPrefix) => {
             const quarterColumns = [
-                {
-                    title: "Total",
-                    dataIndex: `${quarterPrefix}Str`,
-                    key: `${quarterPrefix}_total`,
-                    width: 100,
-                    align: "center",
-                    className: `black-header ${uplersStyle.totalCol}`,
-                    render: (text, record, index) =>
-        renderTotalCell(
-            text, record, index,
-            record.isSection ? null : getQuarterFTBUValue(record, quarterPrefix),
-            `${quarterPrefix}Str`
-        ),
+                
 
-                        // if (isPercentText(text)) {
-                        //     return <AddNoteComp text={text} record={record} keyPar={`${quarterPrefix}Str`} month={record?.startMonth} index={index} />;
-                        // }
-                        // const totalValue = getQuarterFTBUValue(record, quarterPrefix);
-                        // if (totalValue === null) {
-                        //     return <AddNoteComp text={text} record={record} keyPar={`${quarterPrefix}Str`} month={record?.startMonth} index={index} />;
-                        // }
-                        // const formatted = formatAggregate(totalValue, text);
-                        // return <AddNoteComp text={formatted} record={record} keyPar={`${quarterPrefix}Str`} month={record?.startMonth} index={index} />;
-                    
-                },
+                        {
+        title: "Total",
+        dataIndex: `${quarterPrefix}Str`,
+        key: `${quarterPrefix}_total`,
+        width: 100,
+        align: "center",
+        className: `black-header ${uplersStyle.totalCol}`,
+        render: (text, record, index) => {
+            if (record.isSection) return { props: { colSpan: 0 } };
+            return text ? (
+                <AddNoteComp
+                    text={text}
+                    record={record}
+                    keyPar={`${quarterPrefix}Str`}
+                    month={record?.startMonth}
+                    index={index}
+                />
+            ) : "";
+        },
+    },
             ];
 
             selectedHeadOptions.forEach((head) => {
@@ -421,19 +356,7 @@ function QOQNEWOverview() {
             Q4: { prefix: "q4", title: fourthMonth, headerClass: "purple-total-header" },
         }
 
-        const getYearTotalValue = (record) => {
-            const values = selectedQuarters.map((quarterKey) => {
-                const quarter = quarterConfig[quarterKey];
-                return quarter ? getQuarterFTBUValue(record, quarter.prefix) : null;
-            });
-
-            if (!values.length || values.some((v) => v === null)) return null;
-
-            const numeric = values.filter((v) => v !== "");
-            if (!numeric.length) return "";
-
-            return numeric.reduce((sum, v) => sum + v, 0);
-        };
+      
 
         const columns = [
             {
@@ -473,35 +396,28 @@ function QOQNEWOverview() {
                     return text;
                 },
             },
-            {
-                title: "Year Total",
-                dataIndex: "yearlyTotalStr",
-                key: "yearlyTotalStr",
-                width: 120,
-                align: "center",
-                fixed: "left",
-                className: `black-header ${uplersStyle.QuarterlyCol}`,
-                onHeaderCell: () => ({
-                    className: "black-header",
-                }),
-               render: (text, record, index) =>
-                renderTotalCell(
-                    text, record, index,
-                    record.isSection ? null : getYearTotalValue(record),
-                    "yearlyTotalStr"
-                ),
-                
-                    // if (isPercentText(text)) {
-                    //     return <AddNoteComp text={text} record={record} keyPar="yearlyTotalStr" month={record?.startMonth} index={index} />;
-                    // }
-                    // const totalValue = getYearTotalValue(record);
-                    // if (totalValue === null) {
-                    //     return <AddNoteComp text={text} record={record} keyPar="yearlyTotalStr" month={record?.startMonth} index={index} />;
-                    // }
-                    // const formatted = formatAggregate(totalValue, text);
-                    // return <AddNoteComp text={formatted} record={record} keyPar="yearlyTotalStr" month={record?.startMonth} index={index} />;
-            
-            },
+      {
+    title: "Year Total",
+    dataIndex: "yearlyTotalStr",
+    key: "yearlyTotalStr",
+    width: 120,
+    align: "center",
+    fixed: "left",
+    className: `black-header ${uplersStyle.QuarterlyCol}`,
+    onHeaderCell: () => ({ className: "black-header" }),
+    render: (text, record, index) => {
+        if (record.isSection) return { props: { colSpan: 0 } };
+        return text ? (
+            <AddNoteComp
+                text={text}
+                record={record}
+                keyPar="yearlyTotalStr"
+                month={record?.startMonth}
+                index={index}
+            />
+        ) : "";
+    },
+},
         ];
 
         selectedQuarters.forEach((quarterKey) => {
