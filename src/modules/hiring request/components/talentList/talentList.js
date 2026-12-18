@@ -810,6 +810,33 @@ setSaveRemarkLoading(false)
 		}
 	};
 
+	const ColapsableInterviewRoundDetails = ({ item }) => {
+	const [show, setShow] = useState(false)
+	return <div>
+		<Divider
+			style={{
+				margin: '16px 0 10px 0',
+			}}
+		/>
+		<div onClick={() => setShow(prev => !prev)} className={TalentListStyle.colHeader}>
+			<h3 style={{ textDecoration: 'underline' }}>Interview Round Details</h3>
+			<ArrowDownSVG style={{ rotate: show ? '180deg' : '' }} />
+		</div>
+		{show && <>
+			<Divider
+				style={{
+					margin: '16px 0 10px 0',
+				}}
+			/>
+			<div
+				className={TalentListStyle.interviewSlots}
+				style={{ fontWeight: '500' }}
+				dangerouslySetInnerHTML={{ __html: item?.InterviewRoundDetails }}
+			/>
+		</>}
+	</div>
+}
+
 	const ColapsableTalNotesDetails = ({ item }) => {
 		const [show, setShow] = useState(false)
 		return <div>
@@ -1854,6 +1881,8 @@ setSaveRemarkLoading(false)
 									</div> */}
 
 									{item?.Status?.includes('Hired') && <TalentListDocuments talentID={item?.TalentID} companyId={apiData?.ClientDetail?.CompanyId} />}
+
+                                    {item?.InterviewRoundDetails && <ColapsableInterviewRoundDetails item={item} />}
 
 									<ColapsableTalNotesDetails item={item} />
 
