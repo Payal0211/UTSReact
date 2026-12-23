@@ -601,7 +601,7 @@ export default function UplersReport() {
                                                   <li>Apex Total:  <strong style={{marginLeft:'10px'}}>{summeryRevenueData[0]?.meteoroiD_Total_Str
                           ? summeryRevenueData[0]?.meteoroiD_Total_Str
                           : 0} </strong> </li>
-                            <li>Shivam Total:  <strong style={{marginLeft:'10px'}}>{summeryRevenueData[0]?.shivam_Total_Str
+                            <li>India Total:  <strong style={{marginLeft:'10px'}}>{summeryRevenueData[0]?.shivam_Total_Str
                           ? summeryRevenueData[0]?.shivam_Total_Str
                           : 0} </strong> </li>
                           <li>Nova Total:  <strong style={{marginLeft:'10px'}}>{summeryRevenueData[0]?.nova_Total_Str
