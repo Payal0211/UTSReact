@@ -810,32 +810,7 @@ setSaveRemarkLoading(false)
 		}
 	};
 
-	const ColapsableInterviewRoundDetails = ({ item }) => {
-	const [show, setShow] = useState(false)
-	return <div>
-		<Divider
-			style={{
-				margin: '16px 0 10px 0',
-			}}
-		/>
-		<div onClick={() => setShow(prev => !prev)} className={TalentListStyle.colHeader}>
-			<h3 style={{ textDecoration: 'underline' }}>Interview Round Details</h3>
-			<ArrowDownSVG style={{ rotate: show ? '180deg' : '' }} />
-		</div>
-		{show && <>
-			<Divider
-				style={{
-					margin: '16px 0 10px 0',
-				}}
-			/>
-			<div
-				className={TalentListStyle.interviewSlots}
-				style={{ fontWeight: '500' }}
-				dangerouslySetInnerHTML={{ __html: item?.InterviewRoundDetails }}
-			/>
-		</>}
-	</div>
-}
+	
 
 	const ColapsableTalNotesDetails = ({ item }) => {
 		const [show, setShow] = useState(false)
@@ -1825,6 +1800,42 @@ setSaveRemarkLoading(false)
 																			</Menu.Item>
 																		);
 																	})}
+
+																{item?.InterviewRoundDetails && (
+    <>
+        <Menu.Divider />
+
+        <Menu.Item
+            key="interview-round-details"
+            style={{
+                height: 'auto',
+                whiteSpace: 'normal',
+                padding: '12px 16px',
+                cursor: 'default',
+                color: '#333',
+                background: '#fff'
+            }}
+        >
+            <div style={{ width: '100%' }}>
+                
+                <div
+                    style={{
+                        fontSize: '13px',
+                        lineHeight: '22px',
+                        color: '#555',
+                        whiteSpace: 'normal',
+                        overflowWrap: 'anywhere'
+                    }}
+                    dangerouslySetInnerHTML={{
+                        __html: item.InterviewRoundDetails
+                    }}
+                />
+            </div>
+        </Menu.Item>
+    </>
+)}
+
+																	
 															</Menu>
 														}>
 														<span>
@@ -1882,7 +1893,7 @@ setSaveRemarkLoading(false)
 
 									{item?.Status?.includes('Hired') && <TalentListDocuments talentID={item?.TalentID} companyId={apiData?.ClientDetail?.CompanyId} />}
 
-                                    {item?.InterviewRoundDetails && <ColapsableInterviewRoundDetails item={item} />}
+                                   
 
 									<ColapsableTalNotesDetails item={item} />
 
