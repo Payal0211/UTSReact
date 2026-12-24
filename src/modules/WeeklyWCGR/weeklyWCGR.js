@@ -4684,7 +4684,7 @@ record.stage_ID === "CF_Split" || record.stage_ID === "CF_Preonboarding"
                         TR Updated Date
                       </th>}
 
-                      {(showTalentCol?.category !== "CF" &&
+                      {(showTalentCol?.category !== "CF" &&   showTalentCol?.stage_ID !== "Active_HRs" && showTalentCol?.stage_ID !== "TA" && 
                         showTalentCol?.category !== "CH" && showTalentCol?.stage.split("-")[0]?.trim() !== "Opening Balance"  && !showTalentCol?.stage?.includes('Split HRs Opening Balance') && showTalentCol?.stage !== 'Added HR (New)' &&
                       showTalentCol.stage_ID !== "NHR"   ) && (
                           <th
@@ -4921,7 +4921,7 @@ record.stage_ID === "CF_Split" || record.stage_ID === "CF_Preonboarding"
                           {detail.actionDateStr}
                         </td>}
 
-                        {showTalentCol?.category !== "CF" &&
+                        {showTalentCol?.category !== "CF" &&  showTalentCol?.stage_ID !== "Active_HRs" &&  showTalentCol?.stage_ID !== "TA" &&
                           showTalentCol?.category !== "CH" && showTalentCol?.stage.split("-")[0]?.trim() !== "Opening Balance" && !showTalentCol?.stage?.includes("Opening Balance") && !showTalentCol?.stage?.includes('Split HRs Opening Balance') && showTalentCol?.stage !== 'Added HR (New)' && showTalentCol.stage_ID !== "NHR"  && (
                             <td
                               style={{
