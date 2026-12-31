@@ -662,6 +662,31 @@ const CompanyProfileCard = ({
               </div>
             </div>
           </div>
+           <Divider
+            style={{
+              margin: "10px 0",
+            }}
+          />
+             <div className={CompanyProfileCardStyle.partWise}>
+            <div>
+             
+              <div className={CompanyProfileCardStyle.salesPerson}>
+                <span>HR CreatedDate:</span>&nbsp;&nbsp;
+                <span style={{ fontWeight: "500" }}>
+                  {clientDetail?.HRCreatedDate ? clientDetail?.HRCreatedDate : "NA"}
+                </span>
+              </div>
+              <div className={CompanyProfileCardStyle.manager}>
+                <span>HR Accepted Date:</span>&nbsp;&nbsp;
+                <span style={{ fontWeight: "500" }}>
+                  {clientDetail?.HRAcceptedDate
+                    ? clientDetail?.HRAcceptedDate
+                    : "NA"}
+                </span>
+              </div>
+              
+            </div>
+          </div>
         </div>
       </div>
     );
